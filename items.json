@@ -1,5 +1,36 @@
 [
  {
+  "id": "STK-0009",
+  "city": "Bangkok",
+  "street": "Sukhumvit Road",
+  "country": "Thailand",
+  "lat": 13.73649,
+  "lon": 100.5606,
+  "date": "28.11.2026",
+  "year": 2026,
+  "type": "Other",
+  "under": "",
+  "note": "just choose do the right thing",
+  "face": "L",
+  "title": "",
+  "cm": [
+   5,
+   15
+  ],
+  "w": 0.47,
+  "ar": 0.413,
+  "x": 0.13,
+  "rot": -1.2,
+  "img": "items/0009-front.webp",
+  "details": [
+   "items/0009-detail1.webp",
+   "items/0009-detail2.webp",
+   "items/0009-detail3.webp"
+  ],
+  "back": "items/0009-back.webp",
+  "backAr": 0.423
+ },
+ {
   "id": "STK-0008",
   "city": "Bangkok",
   "street": "Tai Soon Bar, Song Wat",
