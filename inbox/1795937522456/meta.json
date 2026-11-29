@@ -1,0 +1,20 @@
+{
+ "city": "Bangkok",
+ "street": "Ramkhamhaeng Road",
+ "country": "Thailand",
+ "lat": 13.75222,
+ "lon": 100.61006,
+ "date": "26.11.2026",
+ "type": "Art",
+ "note": "",
+ "title": "",
+ "cm": [
+  2,
+  5
+ ],
+ "chat": 8550267763,
+ "files": [
+  "front.jpg",
+  "back.jpg"
+ ]
+}
