@@ -1,0 +1,23 @@
+{
+ "city": "Bangkok",
+ "street": "Sukhumvit Road",
+ "country": "Thailand",
+ "lat": 13.73649,
+ "lon": 100.5606,
+ "date": "28.11.2026",
+ "type": "Other",
+ "note": "just choose do the right thing",
+ "title": "",
+ "cm": [
+  5,
+  15
+ ],
+ "chat": 8550267763,
+ "files": [
+  "front.jpg",
+  "back.jpg",
+  "detail1.jpg",
+  "detail2.jpg",
+  "detail3.jpg"
+ ]
+}
