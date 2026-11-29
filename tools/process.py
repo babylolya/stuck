@@ -127,6 +127,15 @@ def cut(path, prefer_rect=None):
     qb = border_quad(im)
     if qb is not None and cv2.contourArea(qb) > 1.25 * cv2.contourArea(c) and cv2.contourArea(qb) > .08 * im.width * im.height:
         q = order(qb)
+    # white die-cut border on a darker surface: the network often drops the white rim; keep the full outline
+    hsv = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2HSV)
+    mb = ((hsv[:, :, 2] > 170) | ((hsv[:, :, 1] > 60) & (hsv[:, :, 2] > 60))).astype(np.uint8) * 255
+    mb = cv2.morphologyEx(mb, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
+    cb = biggest(mb)
+    if cb is not None and cv2.contourArea(cb) > 1.06 * cv2.contourArea(c) and cv2.contourArea(cb) < .9 * im.width * im.height:
+        full = np.zeros_like(mb); cv2.drawContours(full, [cb], -1, 255, -1)
+        full = cv2.morphologyEx(full, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8))
+        q = None; c, m = cb, full
     out = warp(im, q) if q is not None else freeform(im, c, m)
     if out.width > OUT_W:
         out = out.resize((OUT_W, round(out.height * OUT_W / out.width)), Image.LANCZOS)
