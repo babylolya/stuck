@@ -381,7 +381,9 @@ function build(){
   const LBL=Math.max(16,W*.034)+14;
   let lastYear=null;
   S.forEach((s,i)=>{
-    const wf=(s.cm&&s.cm[0])?Math.min(.62,Math.max(.06,s.cm[0]/POLE_CM)):s.w;
+    // width in cm: the longer side goes along the longer side of the photo, whatever order it was typed in
+    const cmW=s.cm&&s.cm[0]?((s.ar||1)<1?Math.max(s.cm[0],s.cm[1]||s.cm[0]):Math.min(s.cm[0],s.cm[1]||s.cm[0])):0;
+    const wf=cmW?Math.min(.62,Math.max(.05,cmW/POLE_CM)):s.w;
     const base=wf*W, hb=(s.img? wf*s.ar : s.h)*W;
     // candidates: [lanes used, face, scale]
     const cands=[], lw=k=>lanes[k].x1-lanes[k].x0, span=(a,b)=>lanes[b].x1-lanes[a].x0;
@@ -520,8 +522,10 @@ const setHH=()=>document.documentElement.style.setProperty('--hh',document.query
 const card=document.getElementById('card'),holder=document.getElementById('holder');
 function fmtLL(a,b){return Math.abs(a).toFixed(5)+'° '+(a>=0?'N':'S')+', '+Math.abs(b).toFixed(5)+'° '+(b>=0?'E':'W');}
 function openCard(i){
-  const s=S[i];const W=Math.min(window.innerWidth*.66,330);
-  const ratio=s.img?s.ar:s.h/s.w, h=W*ratio;
+  const s=S[i];const ratio=s.img?s.ar:s.h/s.w;
+  // fit tall stickers inside the stage instead of cutting their top and bottom
+  const maxH=Math.min(window.innerWidth*.8,440)*.82;
+  const W=Math.min(window.innerWidth*.66,330,maxH/ratio), h=W*ratio;
   holder.className='holder';ang=0;setAng(0,false);holder.style.width=W+'px';holder.style.height=h+'px';
   canFlip=!s.img||!!s.back; setPeel(canFlip?0:.05,false); document.querySelector('.stage').style.touchAction=canFlip?'pan-y':'none';
   document.getElementById('flipBtn').style.display=canFlip?'':'none';
