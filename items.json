@@ -1,5 +1,32 @@
 [
  {
+  "id": "STK-0010",
+  "city": "Bangkok",
+  "street": "Ramkhamhaeng Road",
+  "country": "Thailand",
+  "lat": 13.75222,
+  "lon": 100.61006,
+  "date": "26.11.2026",
+  "year": 2026,
+  "type": "Art",
+  "under": "",
+  "note": "",
+  "face": "L",
+  "title": "",
+  "cm": [
+   2,
+   5
+  ],
+  "w": 0.47,
+  "ar": 1.432,
+  "x": 0.09,
+  "rot": -1.4,
+  "img": "items/0010-front.webp",
+  "details": [],
+  "back": "items/0010-back.webp",
+  "backAr": 1.437
+ },
+ {
   "id": "STK-0009",
   "city": "Bangkok",
   "street": "Sukhumvit Road",
